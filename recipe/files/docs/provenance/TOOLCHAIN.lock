@@ -7,7 +7,7 @@
     }
   ],
   "build_method": "source-rebuild-node",
-  "chain_id": 1259,
+  "chain_id": 1330,
   "dep_bumps": [
     {
       "module": "fast-uri",
@@ -18,6 +18,16 @@
       "module": "undici",
       "to": "7.30.1",
       "why": "verdict: undici None -> 7.30.1"
+    },
+    {
+      "module": "minimatch",
+      "to": "11.0.7",
+      "why": "GHSA-cf2h-pxjq-68xw: minimatch 11.0.5 -> 11.0.7"
+    },
+    {
+      "module": "ws",
+      "to": "8.23.0",
+      "why": "GHSA-37g9-w4hg-h9qr: ws 8.21.1 -> 8.23.0"
     }
   ],
   "expected_residuals": [],
@@ -72,8 +82,8 @@
     "commit_epoch": 1795428562,
     "install_cmd": "npm install --omit=dev --no-audit --no-fund",
     "node_dist": {
-      "sha256": "518674de2b621728a5e4486f5fb3b7d2900bb3cc4aa97969edaa463db99f9778",
-      "version": "26.13.1"
+      "sha256": "a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c",
+      "version": "26.14.0"
     },
     "node_project_dir": "backend",
     "node_version": "26",
@@ -86,9 +96,9 @@
     ],
     "ref": "3.6.1",
     "repo": "https://github.com/requarks/wiki",
-    "source_date_epoch": 1795614473,
+    "source_date_epoch": 1796162398,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.6.1-CE-ubuntu24.04-r1 was cut (2026-11-25T13:47:53Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ef6e6d5eb891, dated 2026-11-23T10:09:22Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 3.6.1-CE-ubuntu24.04-r2 was cut (2026-12-01T21:59:58Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ef6e6d5eb891, dated 2026-11-23T10:09:22Z (source.commit_epoch)."
   },
   "version": "3.6.1"
 }

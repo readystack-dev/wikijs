@@ -3,8 +3,8 @@
 # NO install verb offline — the fully-resolved, prod-pruned node_modules is COPYd verbatim.
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS nodedist
 COPY vendored/node/ /nodedist/
-RUN cd /nodedist && echo '518674de2b621728a5e4486f5fb3b7d2900bb3cc4aa97969edaa463db99f9778  node-v26.13.1-linux-x64.tar.gz' | sha256sum -c - && \
-    mkdir -p /opt/node && tar -xzf node-v26.13.1-linux-x64.tar.gz -C /opt/node --strip-components=1 --no-same-owner && \
+RUN cd /nodedist && echo 'a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c  node-v26.14.0-linux-x64.tar.gz' | sha256sum -c - && \
+    mkdir -p /opt/node && tar -xzf node-v26.14.0-linux-x64.tar.gz -C /opt/node --strip-components=1 --no-same-owner && \
     mkdir -p /opt/node/share/doc/nodejs && mv /opt/node/LICENSE /opt/node/share/doc/nodejs/LICENSE && \
     rm -rf /opt/node/CHANGELOG.md /opt/node/README.md /opt/node/lib/node_modules/npm /opt/node/lib/node_modules/corepack /opt/node/bin/npm /opt/node/bin/npx /opt/node/bin/corepack
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
@@ -18,7 +18,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 COPY --from=nodedist /opt/node/ /usr/local/
-ARG SOURCE_DATE_EPOCH=1795614473
+ARG SOURCE_DATE_EPOCH=1796162398
 RUN node --version && (! getent passwd ubuntu >/dev/null || userdel --remove ubuntu) && groupadd -r -g 1000 wiki && useradd -r -u 1000 -g wiki -d /wiki -m wiki && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -32,7 +32,7 @@ RUN mkdir -p /wiki/data /wiki/data/content /wiki/data/repo /wiki/data/cache && c
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chown wiki:wiki /usr/local/bin/entrypoint.sh; chmod 0755 /usr/local/bin/entrypoint.sh
 LABEL org.opencontainers.image.title="Wiki.js"
-LABEL org.opencontainers.image.version="3.6.1-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="3.6.1-CE-ubuntu24.04-r2"
 LABEL org.opencontainers.image.licenses="AGPL-3.0"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/wikijs"
 LABEL org.opencontainers.image.description="Wiki.js 3 - the AGPL-3.0 open-source wiki, built from source on Ubuntu 24.04."
