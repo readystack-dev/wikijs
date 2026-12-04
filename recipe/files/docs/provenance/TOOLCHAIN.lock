@@ -7,33 +7,33 @@
     }
   ],
   "build_method": "source-rebuild-node",
-  "chain_id": 1330,
+  "chain_id": 1450,
   "dep_bumps": [
     {
       "module": "fast-uri",
       "to": "4.1.4",
-      "why": "verdict: fast-uri None -> 4.1.4"
+      "why": "verdict (chain 1450, wikijs 3.8.0): fast-uri 4.1.2 -> 4.1.4; the same floor wikijs 3.6.1 shipped with"
     },
     {
       "module": "undici",
       "to": "7.30.1",
-      "why": "verdict: undici None -> 7.30.1"
+      "why": "verdict (chain 1450): undici 7.29.0 -> 7.30.1; the same floor wikijs 3.6.1 shipped with"
     },
     {
       "module": "minimatch",
       "to": "11.0.7",
-      "why": "GHSA-cf2h-pxjq-68xw: minimatch 11.0.5 -> 11.0.7"
+      "why": "GHSA-cf2h-pxjq-68xw: minimatch 11.0.5 -> 11.0.7 (verdict, chain 1450); the same floor wikijs 3.6.1 shipped with"
     },
     {
       "module": "ws",
       "to": "8.23.0",
-      "why": "GHSA-37g9-w4hg-h9qr: ws 8.21.1 -> 8.23.0"
+      "why": "GHSA-37g9-w4hg-h9qr: ws 8.21.1 -> 8.23.0 (verdict, chain 1450); the same floor wikijs 3.6.1 shipped with"
     }
   ],
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -78,8 +78,8 @@
       "cd backend && node --input-type=module -e \"for (const m of ['fastify','pg','drizzle-orm/node-postgres','sharp','simple-git','yjs','@node-saml/node-saml','openid-client','nodemailer','ldapts','ssh2-sftp-client','sanitize-html','cheerio','@aws-sdk/client-s3','@azure/storage-blob','@google-cloud/storage']) await import(m); console.log('wikijs backend dependencies load')\"",
       "cd backend && node -e \"const path=require('path');const v=require(require.resolve('@azure/msal-node/package.json',{paths:[path.dirname(require.resolve('@azure/identity/package.json'))]})).version;const [a,b]=v.split('.').map(Number);if(a<7||(a===7&&b<1))throw new Error('@azure/identity resolves @azure/msal-node '+v+', inside CVE-2026-109461 (fixed in 7.1.0)');new (require('@azure/identity').DefaultAzureCredential)();console.log('@azure/identity resolves @azure/msal-node '+v+', DefaultAzureCredential constructs')\""
     ],
-    "commit": "ef6e6d5eb8913306f1d2916a99f7810ada94f042",
-    "commit_epoch": 1795428562,
+    "commit": "165912b3069771141e678bd34e4dcba8673d3c52",
+    "commit_epoch": 1796257838,
     "install_cmd": "npm install --omit=dev --no-audit --no-fund",
     "node_dist": {
       "sha256": "a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c",
@@ -94,11 +94,11 @@
       "cd blocks && npm ci --no-audit --no-fund && npm run build && test -d compiled",
       "rm -rf frontend/node_modules blocks/node_modules"
     ],
-    "ref": "3.6.1",
+    "ref": "3.8.0",
     "repo": "https://github.com/requarks/wiki",
-    "source_date_epoch": 1796162398,
+    "source_date_epoch": 1796330804,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.6.1-CE-ubuntu24.04-r2 was cut (2026-12-01T21:59:58Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ef6e6d5eb891, dated 2026-11-23T10:09:22Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 3.8.0-CE-ubuntu24.04-r1 was cut (2026-12-03T20:46:44Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 165912b30697, dated 2026-12-03T00:30:38Z (source.commit_epoch)."
   },
-  "version": "3.6.1"
+  "version": "3.8.0"
 }

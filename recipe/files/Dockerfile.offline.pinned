@@ -1,13 +1,13 @@
 # GENERATED L-009 hermetic Node build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned base from BASE_IMAGE_DIGESTS.lock; vendored resolved /app tree + debs from Dockerfile.vendor.
 # NO install verb offline — the fully-resolved, prod-pruned node_modules is COPYd verbatim.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS nodedist
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS nodedist
 COPY vendored/node/ /nodedist/
 RUN cd /nodedist && echo 'a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c  node-v26.14.0-linux-x64.tar.gz' | sha256sum -c - && \
     mkdir -p /opt/node && tar -xzf node-v26.14.0-linux-x64.tar.gz -C /opt/node --strip-components=1 --no-same-owner && \
     mkdir -p /opt/node/share/doc/nodejs && mv /opt/node/LICENSE /opt/node/share/doc/nodejs/LICENSE && \
     rm -rf /opt/node/CHANGELOG.md /opt/node/README.md /opt/node/lib/node_modules/npm /opt/node/lib/node_modules/corepack /opt/node/bin/npm /opt/node/bin/npx /opt/node/bin/corepack
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ENV DEBIAN_FRONTEND=noninteractive NODE_ENV=production
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     set --; for f in /tmp/debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -18,7 +18,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 COPY --from=nodedist /opt/node/ /usr/local/
-ARG SOURCE_DATE_EPOCH=1796162398
+ARG SOURCE_DATE_EPOCH=1796330804
 RUN node --version && (! getent passwd ubuntu >/dev/null || userdel --remove ubuntu) && groupadd -r -g 1000 wiki && useradd -r -u 1000 -g wiki -d /wiki -m wiki && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -32,14 +32,14 @@ RUN mkdir -p /wiki/data /wiki/data/content /wiki/data/repo /wiki/data/cache && c
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chown wiki:wiki /usr/local/bin/entrypoint.sh; chmod 0755 /usr/local/bin/entrypoint.sh
 LABEL org.opencontainers.image.title="Wiki.js"
-LABEL org.opencontainers.image.version="3.6.1-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.version="3.8.0-CE-ubuntu24.04-r1"
 LABEL org.opencontainers.image.licenses="AGPL-3.0"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/wikijs"
 LABEL org.opencontainers.image.description="Wiki.js 3 - the AGPL-3.0 open-source wiki, built from source on Ubuntu 24.04."
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
-LABEL com.readystack.license.disclosure="This image includes Wiki.js (https://github.com/requarks/wiki), licensed under AGPL-3.0, built from upstream's release tag 3.6.1. Modifications: backend/package.json and frontend/package.json carry the release version (3.6.1 instead of upstream's placeholder 3.0.0-dev), the edit upstream's own release build makes, and npm writes the same version into the two version fields of backend/package-lock.json when it installs the server's dependencies; full diff of every upstream file the build changes at https://readystack.dev/source/wikijs/3.6.1/wikijs-3.6.1-readystack.patch. An npm dependency raised for a security fix is set as an override in backend/package.json to an upstream-published version (the modules are unmodified) and is part of that diff; Ubuntu packages are upstream-published and unmodified. ReadyStack license holders have access to the image build recipe and patched-package manifest on request via contact@readystack.dev."
-LABEL readystack.license_disclosure="AGPL-3.0 (requarks/wiki). Network use triggers source-availability. Modified: the version stamp in backend/ and frontend/package.json (3.6.1), which npm also writes into backend/package-lock.json; diff, with any security overrides in backend/package.json, at https://readystack.dev/source/wikijs/3.6.1/wikijs-3.6.1-readystack.patch. Corresponding source: the upstream tag 3.6.1 with that patch; the release archive carries the full vendored tree and build recipe."
-LABEL org.opencontainers.image.revision="ef6e6d5eb8913306f1d2916a99f7810ada94f042"
+LABEL com.readystack.license.disclosure="This image includes Wiki.js (https://github.com/requarks/wiki), licensed under AGPL-3.0, built from upstream's release tag 3.8.0. Modifications: backend/package.json and frontend/package.json carry the release version (3.8.0 instead of upstream's placeholder 3.0.0-dev), the edit upstream's own release build makes, and npm writes the same version into the two version fields of backend/package-lock.json when it installs the server's dependencies; full diff of every upstream file the build changes at https://readystack.dev/source/wikijs/3.8.0/wikijs-3.8.0-readystack.patch. An npm dependency raised for a security fix is set as an override in backend/package.json to an upstream-published version (the modules are unmodified) and is part of that diff; Ubuntu packages are upstream-published and unmodified. ReadyStack license holders have access to the image build recipe and patched-package manifest on request via contact@readystack.dev."
+LABEL readystack.license_disclosure="AGPL-3.0 (requarks/wiki). Network use triggers source-availability. Modified: the version stamp in backend/ and frontend/package.json (3.8.0), which npm also writes into backend/package-lock.json; diff, with any security overrides in backend/package.json, at https://readystack.dev/source/wikijs/3.8.0/wikijs-3.8.0-readystack.patch. Corresponding source: the upstream tag 3.8.0 with that patch; the release archive carries the full vendored tree and build recipe."
+LABEL org.opencontainers.image.revision="165912b3069771141e678bd34e4dcba8673d3c52"
 LABEL readystack.upstream.source="https://github.com/requarks/wiki"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/wikijs"
 LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/wikijs#readme"

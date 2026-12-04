@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "wikijs",
   "repo": "https://github.com/requarks/wiki",
-  "ref": "3.6.1",
-  "commit": "ef6e6d5eb8913306f1d2916a99f7810ada94f042",
+  "ref": "3.8.0",
+  "commit": "165912b3069771141e678bd34e4dcba8673d3c52",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,

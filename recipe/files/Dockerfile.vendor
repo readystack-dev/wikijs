@@ -3,7 +3,7 @@
 # (all native addons compiled here) + apt CVE-upgrade deb closure -> ./vendored, for a hermetic build.
 # NODE: nodejs.org v26.14.0 linux-x64, pinned by sha256 in the strategy and checked against the release's
 # SHASUMS256.txt; the tarball itself is exported to vendored/node/ so the offline build installs the SAME bytes.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS nodedist
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS nodedist
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 WORKDIR /nodedist
 RUN curl -fsSLO https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.gz && \
@@ -11,14 +11,14 @@ RUN curl -fsSLO https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.gz 
     grep ' node-v26.14.0-linux-x64.tar.gz$' SHASUMS256.txt | sha256sum -c - && \
     echo 'a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c  node-v26.14.0-linux-x64.tar.gz' | sha256sum -c - && \
     mkdir -p /opt/node && tar -xzf node-v26.14.0-linux-x64.tar.gz -C /opt/node --strip-components=1 --no-same-owner
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS nodevendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS nodevendor
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 PUPPETEER_SKIP_DOWNLOAD=1 CYPRESS_INSTALL_BINARY=0 NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=false
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates curl python3 make g++ pkg-config && rm -rf /var/lib/apt/lists/*
 COPY --from=nodedist /opt/node/ /usr/local/
 RUN node --version && npm --version
 WORKDIR /app
-RUN git clone --depth 1 --branch 3.6.1 -q https://github.com/requarks/wiki . && test "$(git rev-parse HEAD)" = ef6e6d5eb8913306f1d2916a99f7810ada94f042
-RUN node -e "const fs=require('fs');for(const f of ['backend/package.json','frontend/package.json']){const p=JSON.parse(fs.readFileSync(f,'utf8'));p.version='3.6.1';fs.writeFileSync(f,JSON.stringify(p,null,2)+'\n')}"
+RUN git clone --depth 1 --branch 3.8.0 -q https://github.com/requarks/wiki . && test "$(git rev-parse HEAD)" = 165912b3069771141e678bd34e4dcba8673d3c52
+RUN node -e "const fs=require('fs');for(const f of ['backend/package.json','frontend/package.json']){const p=JSON.parse(fs.readFileSync(f,'utf8'));p.version='3.8.0';fs.writeFileSync(f,JSON.stringify(p,null,2)+'\n')}"
 RUN cd frontend && npm ci --no-audit --no-fund && npm install --no-save --no-audit --no-fund --ignore-scripts @rolldown/binding-wasm32-wasi@$(node -p "require('./node_modules/rolldown/package.json').version") && NAPI_RS_FORCE_WASI=true npm run build && test -s ../assets/index.html
 RUN cd blocks && npm ci --no-audit --no-fund && npm run build && test -d compiled
 RUN rm -rf frontend/node_modules blocks/node_modules
@@ -28,7 +28,7 @@ RUN cd backend && node --input-type=module -e "for (const m of ['fastify','pg','
 RUN cd backend && node -e "const path=require('path');const v=require(require.resolve('@azure/msal-node/package.json',{paths:[path.dirname(require.resolve('@azure/identity/package.json'))]})).version;const [a,b]=v.split('.').map(Number);if(a<7||(a===7&&b<1))throw new Error('@azure/identity resolves @azure/msal-node '+v+', inside CVE-2026-109461 (fixed in 7.1.0)');new (require('@azure/identity').DefaultAzureCredential)();console.log('@azure/identity resolves @azure/msal-node '+v+', DefaultAzureCredential constructs')"
 RUN cd backend && npm prune --omit=dev
 RUN rm -rf .git
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS debvendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS debvendor
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
     apt-get -y --download-only --no-install-recommends dist-upgrade && \
