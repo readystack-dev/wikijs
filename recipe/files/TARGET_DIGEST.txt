@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:e354b9404d1a551289702bf40bf34c2443669a5526d3cc068fddbd2f41cd4b9b
-config_digest=sha256:442ebcaab65c2d637f17913f841c0ed095cbef6d2f765c29ca16ab9d2a7517dd
-tag=readystack/wikijs:3.8.0-CE-ubuntu24.04-r1
+image_manifest_digest=sha256:c25d718cc812733afe1cd47c4548432f6af5bd7aff759666fb6935807c9c5834
+config_digest=sha256:f0f3d38a19c2e82efd0e702406699ea80cdb66e755fafe85ae2bbf1e64e746e4
+tag=readystack/wikijs:3.8.0-CE-ubuntu24.04-r2
 probe_port=3000
 probe_path=/_api/system/flags
 probe_timeout=180

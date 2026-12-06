@@ -7,7 +7,7 @@
     }
   ],
   "build_method": "source-rebuild-node",
-  "chain_id": 1450,
+  "chain_id": 1485,
   "dep_bumps": [
     {
       "module": "fast-uri",
@@ -28,6 +28,11 @@
       "module": "ws",
       "to": "8.23.0",
       "why": "GHSA-37g9-w4hg-h9qr: ws 8.21.1 -> 8.23.0 (verdict, chain 1450); the same floor wikijs 3.6.1 shipped with"
+    },
+    {
+      "module": "@intlify/shared",
+      "to": "11.4.22",
+      "why": "GHSA-786j-gfwp-vhm5, GHSA-9qc3-h48f-7h96: @intlify/shared 11.4.18 -> 11.4.22"
     }
   ],
   "expected_residuals": [],
@@ -96,9 +101,9 @@
     ],
     "ref": "3.8.0",
     "repo": "https://github.com/requarks/wiki",
-    "source_date_epoch": 1796330804,
+    "source_date_epoch": 1796464853,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.8.0-CE-ubuntu24.04-r1 was cut (2026-12-03T20:46:44Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 165912b30697, dated 2026-12-03T00:30:38Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 3.8.0-CE-ubuntu24.04-r2 was cut (2026-12-05T10:00:53Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 165912b30697, dated 2026-12-03T00:30:38Z (source.commit_epoch)."
   },
   "version": "3.8.0"
 }

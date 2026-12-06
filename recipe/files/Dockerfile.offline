@@ -18,7 +18,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 COPY --from=nodedist /opt/node/ /usr/local/
-ARG SOURCE_DATE_EPOCH=1796330804
+ARG SOURCE_DATE_EPOCH=1796464853
 RUN node --version && (! getent passwd ubuntu >/dev/null || userdel --remove ubuntu) && groupadd -r -g 1000 wiki && useradd -r -u 1000 -g wiki -d /wiki -m wiki && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -32,7 +32,7 @@ RUN mkdir -p /wiki/data /wiki/data/content /wiki/data/repo /wiki/data/cache && c
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chown wiki:wiki /usr/local/bin/entrypoint.sh; chmod 0755 /usr/local/bin/entrypoint.sh
 LABEL org.opencontainers.image.title="Wiki.js"
-LABEL org.opencontainers.image.version="3.8.0-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="3.8.0-CE-ubuntu24.04-r2"
 LABEL org.opencontainers.image.licenses="AGPL-3.0"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/wikijs"
 LABEL org.opencontainers.image.description="Wiki.js 3 - the AGPL-3.0 open-source wiki, built from source on Ubuntu 24.04."
