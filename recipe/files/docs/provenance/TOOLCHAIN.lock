@@ -4,10 +4,25 @@
       "min_version": "0.10.6-2ubuntu0.6",
       "package": "libssh-4",
       "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.13",
+      "package": "libc6",
+      "reason": "CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.13",
+      "package": "libc-bin",
+      "reason": "UBUNTU-CVE-2026-100290, UBUNTU-CVE-2026-115819, UBUNTU-CVE-2026-121758, UBUNTU-CVE-2026-124024 \u2026: libc-bin 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+    },
+    {
+      "min_version": "2.6.1-2ubuntu0.9",
+      "package": "libexpat1",
+      "reason": "CVE-2026-139881, CVE-2026-141595, CVE-2026-141596, UBUNTU-CVE-2026-139881 \u2026: libexpat1 2.6.1-2ubuntu0.8 -> 2.6.1-2ubuntu0.9"
     }
   ],
   "build_method": "source-rebuild-node",
-  "chain_id": 1485,
+  "chain_id": 1560,
   "dep_bumps": [
     {
       "module": "fast-uri",
@@ -87,8 +102,8 @@
     "commit_epoch": 1796257838,
     "install_cmd": "npm install --omit=dev --no-audit --no-fund",
     "node_dist": {
-      "sha256": "a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c",
-      "version": "26.14.0"
+      "sha256": "a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0",
+      "version": "26.15.0"
     },
     "node_project_dir": "backend",
     "node_version": "26",
@@ -101,9 +116,9 @@
     ],
     "ref": "3.8.0",
     "repo": "https://github.com/requarks/wiki",
-    "source_date_epoch": 1796464853,
+    "source_date_epoch": 1796826552,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.8.0-CE-ubuntu24.04-r2 was cut (2026-12-05T10:00:53Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 165912b30697, dated 2026-12-03T00:30:38Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 3.8.0-CE-ubuntu24.04-r3 was cut (2026-12-09T14:29:12Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 165912b30697, dated 2026-12-03T00:30:38Z (source.commit_epoch)."
   },
   "version": "3.8.0"
 }
